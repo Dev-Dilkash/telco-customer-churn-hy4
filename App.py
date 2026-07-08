@@ -70,7 +70,11 @@ if st.button('Predict Churn', use_container_width=True):
     input_encoded = input_encoded[expected_features]
     input_encoded[['tenure', 'MonthlyCharges', 'TotalCharges']] = scaler.transform(input_encoded[['tenure', 'MonthlyCharges', 'TotalCharges']])
 
-   # Result screen par dikhana
+    # Result nikalna
+    prediction = model.predict(input_encoded)
+    probability = model.predict_proba(input_encoded)[0][1]
+
+    # Result screen par dikhana
     if prediction[0] == 1:
         st.error(f"⚠️ **High Risk!** This customer is likely to leave the company. (Churn Probability: {probability*100:.2f}%)")
     else:

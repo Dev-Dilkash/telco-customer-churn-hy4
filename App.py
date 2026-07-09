@@ -15,7 +15,7 @@ expected_features = joblib.load('features.pkl')
 st.set_page_config(page_title="Churn Predictor", page_icon="📉", layout="wide")
 
 st.title("Telco Customer Churn Prediction 📉")
-st.write("Customer ki details enter karein aur check karein ki wo company chhodega ya nahi.")
+st.write("Enter the customer's details and check whether they will leave the company or not.")
 
 # UI ke Dropdowns aur Input boxes (3 columns mein)
 col1, col2, col3 = st.columns(3)
